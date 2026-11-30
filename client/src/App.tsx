@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import "./api/socket_init";
 
 // Pages
-import Home from "./pages/Home"
+import Home from "./pages/home"
 import Lobby from "./pages/lobby"
 import JoinLobby from "./pages/join_lobby"
 import Game from "./pages/game"

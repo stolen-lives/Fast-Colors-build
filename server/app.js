@@ -10,6 +10,12 @@ import session from "express-session";
 // Routes
 import Lobbyhandlers from "./socket/handlers.js"
 
+// Build
+import path from 'path'
+import { fileURLToPath } from 'url'
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const distPath = path.join(__dirname, '../client/dist')
+
 
 const app = express();
 const HttpServer = createServer(app)
@@ -31,10 +37,16 @@ const sessionMiddleware = session({
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(sessionMiddleware)
+app.use(sessionMiddleware);
 
 io.engine.use(sessionMiddleware)
 Lobbyhandlers(io)
+
+
+app.use(express.static(distPath));
+app.use((req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'))
+})
 
 
 HttpServer.listen(port, host, () => {

@@ -5,8 +5,8 @@ const config = {
     app:{
         port:8080,
         expose_host: true, // localhost or 0.0.0.0
-        debug:true,
-        test_delay:100,
+        debug:false,
+        test_delay:0,
         sessionSecret: randomUUID(),
     },
 
